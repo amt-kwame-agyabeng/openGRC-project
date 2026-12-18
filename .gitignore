@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environment variables and secrets
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Django generated files
+staticfiles/
+media/
+
+# Local database and persistent data
+postgres-data/
+pgdata/
+docker-data/
+uploads/
+backups/
+
+# IDE files
+.idea/
+.vscode/
+
+# Test reports
+test-results/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
