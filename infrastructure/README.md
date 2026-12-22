@@ -105,3 +105,102 @@ The following checks have been completed:
 - The named persistent volume is mounted at the PostgreSQL data directory.
 - The pgvector initialization SQL file is mounted in the container.
 - The existing `classroom-postgres` container remains running and unaffected.
+
+---
+
+## PostgreSQL Backup and Recovery
+
+### Backup strategy
+
+PostgreSQL backups use `pg_dump` in custom archive format.
+
+The reusable script is:
+
+`infrastructure/scripts/backup-postgres.sh`
+
+The script:
+
+- Checks that the PostgreSQL container exists and is running.
+- Creates a timestamped backup.
+- Checks that the backup is not empty.
+- Validates the archive using `pg_restore --list`.
+- Saves the completed backup under `infrastructure/backups/`.
+
+### Create a backup
+
+Run from the project root:
+
+```bash
+./infrastructure/scripts/backup-postgres.sh
+```
+
+Backups are saved in:
+
+`infrastructure/backups/`
+
+### Verify a backup
+
+List available backups:
+
+```bash
+ls -lh infrastructure/backups/
+```
+
+Inspect an archive:
+
+```bash
+docker exec -i opengrc-db pg_restore --list < infrastructure/backups/opengrc_db_backup.dump
+```
+
+### Restore a backup
+
+For testing, restore into a separate database. Do not overwrite the existing `opengrc_db`.
+
+Create a temporary recovery database:
+
+```bash
+docker exec opengrc-db createdb -U opengrc_user opengrc_restore_test
+```
+
+Restore the backup:
+
+```bash
+docker exec -i opengrc-db pg_restore -U opengrc_user -d opengrc_restore_test --exit-on-error < infrastructure/backups/opengrc_db_backup.dump
+```
+
+Verify the restored database:
+
+```bash
+docker exec opengrc-db psql -U opengrc_user -d opengrc_restore_test -c "\dt"
+```
+
+Remove the temporary database after testing:
+
+```bash
+docker exec opengrc-db dropdb -U opengrc_user opengrc_restore_test
+```
+
+### Backup and recovery test evidence
+
+On 22 December 2026:
+
+- Created and inspected a backup of `opengrc_db`.
+- Restored it into a separate temporary database.
+- Verified that pgvector was restored.
+- Created a separate test database containing three generated audit records.
+- Backed up and restored the generated audit data.
+- Verified that all three records were recovered successfully.
+- Removed the temporary test databases.
+- Confirmed that the original `opengrc_db` remained intact.
+
+The original application database had no application tables at the time of testing. Generated audit records were used to demonstrate data recovery.
+
+### Backup security
+
+- Backup files are excluded from Git through `.gitignore`.
+- Never commit database backups or credentials.
+- Restrict access to backup files.
+- Store production backups in an approved, separate and access-controlled location.
+- Consider encryption and a retention policy before production use.
+
+**Limitations:** The current script creates local backups. Automated scheduling, encryption, off-site storage and backup retention are not yet implemented.
