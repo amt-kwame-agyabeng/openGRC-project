@@ -1,0 +1,9 @@
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+django-environ
+django-q2
+pgvector
+pytest
+pytest-django
+pytest-cov
+ruff
