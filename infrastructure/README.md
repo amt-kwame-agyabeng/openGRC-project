@@ -204,3 +204,79 @@ The original application database had no application tables at the time of testi
 - Consider encryption and a retention policy before production use.
 
 **Limitations:** The current script creates local backups. Automated scheduling, encryption, off-site storage and backup retention are not yet implemented.
+
+---
+
+## Backend CI and Integration Verification
+
+### GitHub Actions CI
+
+The project uses GitHub Actions to automate backend quality checks and testing.
+
+Workflow file:
+
+`.github/workflows/ci.yml`
+
+The workflow includes:
+
+- Python code-quality checks using Ruff.
+- A PostgreSQL 17 service using the pgvector image.
+- Installation of backend dependencies.
+- Django database migrations.
+- Automated backend tests using pytest and coverage.
+
+### Environment configuration
+
+The CI workflow uses GitHub repository secrets for:
+
+- `CI_POSTGRES_PASSWORD`
+- `CI_DJANGO_SECRET_KEY`
+
+Database configuration is supplied through environment variables.
+
+Local development connection:
+
+- Host: `127.0.0.1`
+- Port: `55432`
+
+Docker Compose service connection:
+
+- Host: `db`
+- Port: `5432`
+
+GitHub Actions PostgreSQL service connection:
+
+- Host: `127.0.0.1`
+- Port: `5432`
+
+Never commit local `.env` files or expose credentials.
+
+### Backend integration verification
+
+On 26 December 2026, the following checks were completed:
+
+- Ruff lint checks passed.
+- Django migration check completed with no pending changes.
+- All 21 backend tests passed.
+- Overall backend test coverage reached 97%.
+- Accounts coverage: 100%.
+- Organizations coverage: 99%.
+- Projects coverage: 85%.
+- Both GitHub Actions jobs passed successfully.
+
+### Projects module integration
+
+The Projects module was integrated into the `develop` branch.
+
+The implementation includes:
+
+- Organization-scoped ProjectType configuration.
+- Project and Objective models.
+- Project list and detail views.
+- Project viewing permissions.
+
+The integration was verified locally with the backend test suite.
+
+### Current CI status
+
+The Python Code Quality and Django Backend Tests jobs have both passed.
