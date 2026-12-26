@@ -9,6 +9,7 @@ from .models import Role
 # Provisional: confirm with the team before adding workflow permissions.
 PERMISSIONS = {
     "members.view": {Role.ADMIN, Role.PROJECT_MANAGER},
+    "projects.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
 }
 
 
