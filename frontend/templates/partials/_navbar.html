@@ -1,0 +1,14 @@
+<nav class="navbar navbar-dark grc-topbar px-3" style="height:56px">
+  <a class="navbar-brand" href="/">openGRC</a>
+  {% if user.is_authenticated %}
+  <div class="d-flex align-items-center gap-3 text-white small">
+    {% if org_name %}<span>{{ org_name }}</span>{% endif %}
+    {% if role_label %}<span class="badge text-bg-light">{{ role_label }}</span>{% endif %}
+    <span>{{ user.get_username }}</span>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-outline-light">Sign out</button>
+    </form>
+  </div>
+  {% endif %}
+</nav>

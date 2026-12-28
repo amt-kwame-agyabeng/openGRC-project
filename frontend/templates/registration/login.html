@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+    <h1 class="h4 mb-3">Sign in to openGRC</h1>
+    <form method="post" class="card card-body gap-3">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger mb-0">{{ form.non_field_errors }}</div>{% endif %}
+      <div>
+        <label class="form-label" for="{{ form.username.id_for_label }}">Email</label>
+        <input class="form-control" type="email" name="username" id="{{ form.username.id_for_label }}" autocomplete="username" required autofocus>
+      </div>
+      <div>
+        <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+        <input class="form-control" type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

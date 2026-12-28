@@ -1,0 +1,11 @@
+{# Labels come from the project type (labels.<key>), never hardcoded. Fallbacks are for development only. #}
+<aside class="grc-side p-3" aria-label="Main navigation">
+  <ul class="nav flex-column gap-1">
+    {% if can.projects_view %}
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'projects' %}active{% endif %}" href="{% url 'project-list' %}">{{ labels.project_plural|default:"Projects" }}</a></li>
+    {% endif %}
+    {% if can.members_view %}
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'members' %}active{% endif %}" href="{% url 'organizations:members' %}">{{ labels.member_plural|default:"Members" }}</a></li>
+    {% endif %}
+  </ul>
+</aside>
