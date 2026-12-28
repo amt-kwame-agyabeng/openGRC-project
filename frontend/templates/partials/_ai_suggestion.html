@@ -1,0 +1,22 @@
+{# Reusable AI suggestion box. Nothing is saved until a person clicks Accept or Save edit.
+   Expected context: suggestion (id, text), accept_url, reject_url.
+   SECURITY: never use |safe here. Django escapes by default, and .ai-text shows it as plain text. #}
+<div class="ai-suggestion" id="suggestion-{{ suggestion.id }}">
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <span class="badge ai-badge">AI draft</span>
+    <span class="small text-body-secondary">Not saved. Review it, then accept, edit or reject.</span>
+  </div>
+  <div class="ai-text mb-3">{{ suggestion.text }}</div>
+
+  <form hx-post="{{ accept_url }}" hx-target="#suggestion-{{ suggestion.id }}" hx-swap="outerHTML" class="d-grid gap-2">
+    <textarea name="text" class="form-control" rows="4" aria-label="Edit the draft before saving">{{ suggestion.text }}</textarea>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary btn-sm" name="decision" value="accept">Accept as written</button>
+      <button class="btn btn-outline-primary btn-sm" name="decision" value="edit">Save my edit</button>
+      <button class="btn btn-outline-secondary btn-sm" name="decision" value="reject"
+              hx-post="{{ reject_url }}" hx-target="#suggestion-{{ suggestion.id }}" hx-swap="outerHTML"
+              hx-confirm="Discard this draft?">Reject</button>
+      <span class="spinner-border spinner-border-sm htmx-indicator align-self-center" role="status" aria-label="Saving"></span>
+    </div>
+  </form>
+</div>

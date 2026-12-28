@@ -1,0 +1,15 @@
+{# Labels come from the project type (labels.<key>), never hardcoded. Fallbacks are for development only. #}
+<aside class="grc-side p-3" aria-label="Main navigation">
+  <ul class="nav flex-column gap-1">
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'projects' %}active{% endif %}" href="/projects/">{{ labels.project_plural|default:"Projects" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'matrix' %}active{% endif %}" href="/matrix/">{{ labels.matrix|default:"Risk control matrix" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'tests' %}active{% endif %}" href="/tests/">{{ labels.test_plural|default:"Control tests" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'issues' %}active{% endif %}" href="/issues/">{{ labels.issue_plural|default:"Issues" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'actions' %}active{% endif %}" href="/actions/">{{ labels.action_plural|default:"Actions" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'reports' %}active{% endif %}" href="/reports/">{{ labels.report_plural|default:"Reports" }}</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'datachecks' %}active{% endif %}" href="/data-checks/">Data checks</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'search' %}active{% endif %}" href="/search/">Search</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'history' %}active{% endif %}" href="/history/">History</a></li>
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'airuns' %}active{% endif %}" href="/ai/runs/">AI run log</a></li>
+  </ul>
+</aside>

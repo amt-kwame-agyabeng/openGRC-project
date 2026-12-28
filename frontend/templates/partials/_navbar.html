@@ -1,0 +1,15 @@
+<nav class="navbar navbar-dark grc-topbar px-3" style="height:56px">
+  <a class="navbar-brand" href="/">openGRC</a>
+  {% if user.is_authenticated %}
+  <div class="d-flex align-items-center gap-3 text-white small">
+    {# TODO backend: provide org name and role in context, e.g. request.org / request.role #}
+    <span>{{ org_name|default:"Organization" }}</span>
+    <span class="badge text-bg-light">{{ role_label|default:"Role" }}</span>
+    <span>{{ user.get_username }}</span>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-outline-light">Sign out</button>
+    </form>
+  </div>
+  {% endif %}
+</nav>
