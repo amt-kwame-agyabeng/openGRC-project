@@ -1,0 +1,8 @@
+<!doctype html>
+<title>Members - openGRC</title>
+<h1>Members</h1>
+<ul>
+  {% for m in object_list %}
+    <li><a href="{% url 'organizations:member' m.pk %}">{{ m.user.email }}</a> - {{ m.get_role_display }}</li>
+  {% endfor %}
+</ul>
