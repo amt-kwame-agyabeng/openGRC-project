@@ -9,11 +9,17 @@
       {% if form.non_field_errors %}<div class="alert alert-danger mb-0">{{ form.non_field_errors }}</div>{% endif %}
       <div>
         <label class="form-label" for="{{ form.username.id_for_label }}">Email</label>
-        <input class="form-control" type="email" name="username" id="{{ form.username.id_for_label }}" autocomplete="username" required autofocus>
+        <input class="form-control{% if form.username.errors %} is-invalid{% endif %}" type="email" name="username" id="{{ form.username.id_for_label }}" autocomplete="email" required autofocus>
+        {% for error in form.username.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+        {% endfor %}
       </div>
       <div>
         <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
-        <input class="form-control" type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+        <input class="form-control{% if form.password.errors %} is-invalid{% endif %}" type="password" name="password" id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+        {% for error in form.password.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+        {% endfor %}
       </div>
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn btn-primary" type="submit">Sign in</button>

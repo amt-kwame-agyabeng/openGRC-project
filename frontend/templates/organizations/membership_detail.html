@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ object.user.email }}{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <a class="small text-decoration-none" href="{% url 'organizations:members' %}">&larr; Back to {{ labels.member_plural|default:"Members" }}</a>
+</div>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+  <h1 class="h4 m-0">{{ object.user.email }}</h1>
+  <span class="badge text-bg-secondary">{{ object.get_role_display }}</span>
+</div>
+
+<section class="card">
+  <div class="card-header fw-semibold">Details</div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-4 col-md-3">Email</dt>
+      <dd class="col-sm-8 col-md-9">{{ object.user.email }}</dd>
+
+      <dt class="col-sm-4 col-md-3">Role</dt>
+      <dd class="col-sm-8 col-md-9">{{ object.get_role_display }}</dd>
+
+      <dt class="col-sm-4 col-md-3">Organization</dt>
+      <dd class="col-sm-8 col-md-9">{{ object.organization.name }}</dd>
+    </dl>
+  </div>
+</section>
+{% endblock %}

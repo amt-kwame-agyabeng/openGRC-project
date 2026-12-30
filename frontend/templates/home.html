@@ -4,6 +4,10 @@
 {% block content %}
 <div class="py-2">
   <h1 class="h4 mb-2">Welcome to openGRC</h1>
+  {% if can.projects_view or can.members_view %}
   <p class="text-muted mb-0">Use the sidebar to navigate your organization's audit workspace.</p>
+  {% else %}
+  <p class="text-muted mb-0">No pages are available for your role yet.</p>
+  {% endif %}
 </div>
 {% endblock %}
