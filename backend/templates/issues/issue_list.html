@@ -1,0 +1,4 @@
+<h1>Issues</h1>
+<ul>
+  {% for issue in object_list %}<li><a href="{% url 'issue-detail' issue.pk %}">{{ issue }}</a> ({{ issue.get_status_display }})</li>{% endfor %}
+</ul>

@@ -10,6 +10,7 @@ from .models import Role
 PERMISSIONS = {
     "members.view": {Role.ADMIN, Role.PROJECT_MANAGER},
     "projects.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
+    "issues.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
 }
 
 
