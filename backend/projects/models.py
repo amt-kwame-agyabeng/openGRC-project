@@ -3,6 +3,12 @@ from django.db import models
 
 from organizations.models import TenantModel
 
+DEFAULT_LABELS = {
+    "project_singular": "Project",
+    "project_plural": "Projects",
+    "objective_singular": "Objective",
+    "objective_plural": "Objectives",
+}
 
 class ProjectType(TenantModel):
     name = models.CharField(max_length=100)
@@ -28,6 +34,10 @@ class Project(TenantModel):
     name = models.CharField(max_length=200)
     custom_values = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    
+    @property
+    def labels(self):
+        return {**DEFAULT_LABELS, **self.project_type.settings.get("labels", {})}
 
     def clean(self):
         if not self.project_type_id:

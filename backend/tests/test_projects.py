@@ -48,3 +48,10 @@ def test_invalid_custom_values_are_rejected(make_member, values):
 
     with pytest.raises(ValidationError):
         project.full_clean()
+        
+def test_labels_fall_back_to_defaults(make_member):
+    project = make_project(make_member("a@example.com").organization, "P")
+    project.project_type.settings = {"labels": {"project_plural": "Audits"}}
+
+    assert project.labels["project_plural"] == "Audits"
+    assert project.labels["objective_plural"] == "Objectives"
