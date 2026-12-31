@@ -11,6 +11,9 @@ PERMISSIONS = {
     "members.view": {Role.ADMIN, Role.PROJECT_MANAGER},
     "projects.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
     "issues.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
+    "risks.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
+    "actions.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
+    "reports.view": {Role.ADMIN, Role.PROJECT_MANAGER, Role.AUDITOR, Role.VIEWER},
 }
 
 
