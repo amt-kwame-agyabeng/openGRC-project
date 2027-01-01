@@ -14,3 +14,7 @@ class ProjectListView(TenantViewMixin, ListView):
 class ProjectDetailView(TenantViewMixin, DetailView):
     model = Project
     permission = "projects.view"
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["objectives"] = self.object.objectives.order_by("pk")
+        return context

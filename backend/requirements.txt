@@ -7,3 +7,5 @@ pytest
 pytest-django
 pytest-cov
 ruff
+gunicorn
+whitenoise>=6
