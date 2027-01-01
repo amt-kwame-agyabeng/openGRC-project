@@ -27,7 +27,10 @@ body { line-height: 1.55; }
 .grc-side .nav-link:hover { background: var(--grc-paper); }
 .grc-side .nav-link.active { background: var(--grc-ink); color: #fff; }
 .grc-main { min-width: 0; }
-@media (max-width: 991.98px) { .grc-side { display: none; } }
+@media (max-width: 991.98px) {
+  .grc-side { display: none; }
+  .offcanvas .grc-side { display: block; width: 100%; flex: none; border-right: 0; min-height: auto; }
+}
 
 /* Tables: audit data is dense, so keep it compact and scrollable */
 .grc-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--grc-line); border-radius: .5rem; }

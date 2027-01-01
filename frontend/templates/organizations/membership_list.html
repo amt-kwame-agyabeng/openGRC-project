@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ labels.member_plural|default:"Members" }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">{{ labels.member_plural|default:"Members" }}</h1>
+</div>
+
+<div class="grc-table-wrap">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in object_list %}
+      <tr>
+        <td><a href="{% url 'organizations:member' m.pk %}">{{ m.user.email }}</a></td>
+        <td><span class="badge text-bg-light border text-dark">{{ m.get_role_display }}</span></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="2" class="text-center text-body-secondary py-4">
+          No members yet — members added to your organization will appear here.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

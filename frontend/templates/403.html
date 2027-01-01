@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}No access{% endblock %}
+{% block content %}
+<div class="py-5 text-center">
+  <h1 class="h3">No access</h1>
+  <p class="text-body-secondary mb-4">Your role does not include this page.</p>
+  <a class="btn btn-primary" href="{% url 'home' %}">Go to home</a>
+</div>
+{% endblock %}
+

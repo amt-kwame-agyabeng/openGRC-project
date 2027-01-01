@@ -1,5 +1,12 @@
 <nav class="navbar navbar-dark grc-topbar px-3" style="height:56px">
-  <a class="navbar-brand" href="/">openGRC</a>
+  <div class="d-flex align-items-center gap-2">
+    {% if user.is_authenticated %}
+    <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#grcMobileNav" aria-controls="grcMobileNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    {% endif %}
+    <a class="navbar-brand m-0" href="{% url 'home' %}">openGRC</a>
+  </div>
   {% if user.is_authenticated %}
   <div class="d-flex align-items-center gap-3 text-white small">
     {% if org_name %}<span>{{ org_name }}</span>{% endif %}
@@ -12,3 +19,14 @@
   </div>
   {% endif %}
 </nav>
+{% if user.is_authenticated %}
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="grcMobileNav" aria-labelledby="grcMobileNavLabel">
+  <div class="offcanvas-header border-bottom">
+    <h2 class="offcanvas-title h6 m-0" id="grcMobileNavLabel">Navigation</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    {% include "partials/_sidebar.html" %}
+  </div>
+</div>
+{% endif %}
