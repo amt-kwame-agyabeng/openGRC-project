@@ -7,5 +7,8 @@
     {% if can.members_view %}
     <li class="nav-item"><a class="nav-link {% if nav_active == 'members' %}active{% endif %}" href="{% url 'organizations:members' %}">{{ labels.member_plural|default:"Members" }}</a></li>
     {% endif %}
+    {% if can.issues_view %}
+    <li class="nav-item"><a class="nav-link {% if nav_active == 'issues' %}active{% endif %}" href="{% url 'issue-list' %}">Issues</a></li>
+    {% endif %}
   </ul>
 </aside>

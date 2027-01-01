@@ -47,3 +47,8 @@ def test_other_organization_issues_are_hidden(client, make_member):
 
     assert hidden.title not in client.get("/issues/").content.decode()
     assert client.get(f"/issues/{hidden.pk}/").status_code == 404
+    
+def test_sidebar_shows_issues_link(client, make_member):
+    client.force_login(make_member("a@example.com").user)
+
+    assert 'href="/issues/"' in client.get("/projects/").content.decode()

@@ -9,8 +9,10 @@ class IssueListView(TenantViewMixin, ListView):
     model = Issue
     ordering = ["pk"]
     permission = "issues.view"
+    extra_context = {"nav_active": "issues"}
 
 
 class IssueDetailView(TenantViewMixin, DetailView):
     model = Issue
     permission = "issues.view"
+    extra_context = {"nav_active": "issues"}
